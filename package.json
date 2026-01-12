@@ -1,6 +1,6 @@
 {
   "name": "n8n-nodes-recognito",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Official n8n Recognito node. Use Recognito in n8n to extract structured data from emails, PDFs, images then use the extracted data in your workflows.",
   "license": "MIT",
   "homepage": "https://recognito.io",
@@ -13,7 +13,10 @@
     "structured data",
     "document parser"
   ],
-  "author": { "name": "Recognito", "email": "info@recognito.io" },
+  "author": {
+    "name": "Recognito",
+    "email": "info@recognito.io"
+  },
   "repository": {
     "type": "git",
     "url": "https://github.com/recognito-tech/n8n-nodes-recognito"
@@ -27,11 +30,15 @@
     "release": "n8n-node release",
     "prepublishOnly": "n8n-node prerelease"
   },
-  "files": ["dist"],
+  "files": [
+    "dist"
+  ],
   "n8n": {
     "n8nNodesApiVersion": 1,
     "strict": true,
-    "credentials": ["dist/credentials/RecognitoApi.credentials.js"],
+    "credentials": [
+      "dist/credentials/RecognitoApi.credentials.js"
+    ],
     "nodes": [
       "dist/nodes/Recognito/Recognito.node.js",
       "dist/nodes/RecognitoTrigger/RecognitoTrigger.node.js"
@@ -44,5 +51,7 @@
     "release-it": "^19.0.4",
     "typescript": "5.9.2"
   },
-  "peerDependencies": { "n8n-workflow": "*" }
+  "peerDependencies": {
+    "n8n-workflow": "*"
+  }
 }
