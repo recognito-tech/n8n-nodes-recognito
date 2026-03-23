@@ -1,4 +1,4 @@
-import type { IHookFunctions } from 'n8n-workflow';
+import { IHookFunctions, NodeOperationError } from 'n8n-workflow';
 import { recognitoApiRequest } from '../../Recognito/utils/api';
 
 export async function checkExists(this: IHookFunctions): Promise<boolean> {
@@ -16,7 +16,7 @@ const projectParam = this.getNodeParameter('project', 0) as
 
 	const webhookUrl = this.getNodeWebhookUrl('default');
 	if (!webhookUrl) {
-		throw new Error('Webhook URL is not available');
+		throw new NodeOperationError(this.getNode(), 'Webhook URL is not available')
 	}
 
 	const trigger = (this.getNodeParameter('trigger', 0) as string | undefined) || 'document_analysed';

@@ -1,7 +1,8 @@
-import type {
+import {
 	ILoadOptionsFunctions,
 	INodeListSearchResult,
 	INodeListSearchItems,
+	NodeOperationError,
 } from 'n8n-workflow';
 import { recognitoApiRequest } from '../utils/api';
 
@@ -33,7 +34,7 @@ export async function getProjects(
 			per_page,
 		});
 	} catch {
-		throw new Error('Failed to fetch projects');
+		throw new NodeOperationError(this.getNode(), 'Failed to fetch projects')
 	}
 
 	const results: INodeListSearchItems[] = responseData.projects.map((item: ProjectSearchItem) => ({
